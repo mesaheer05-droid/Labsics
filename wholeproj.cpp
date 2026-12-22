@@ -780,7 +780,7 @@ static Vector2 GetVirtualMouse() {
 static Font gFont = {0};
 static bool gCustomFontLoaded = false;
 
-static float gFontScale = 1.25f; // 1.0f = default, 1.20f = 20% larger
+static float gFontScale = 1.20f; // 1.0f = default, 1.20f = 20% larger
 
 static void DrawTxt(const char* text, int x, int y, int fontSize, Color color) {
     DrawTextEx(gFont, text, {static_cast<float>(x), static_cast<float>(y)},
@@ -1676,16 +1676,16 @@ int main() {
     InitWindow(SCREEN_W, SCREEN_H, "Labsics 2D - High School Physics Engine (C++ / raylib)");
     gFont = GetFontDefault();
 #if defined(__EMSCRIPTEN__)
-    std::string fontPath = "assets/Oswald-VariableFont_wght.ttf";
+    std::string fontPath = "assets/ui_font.ttf";
 #else
     const char* home = std::getenv("HOME");
     std::string fontPath = home
-        ? (std::string(home) + "/.local/share/fonts/Oswald-VariableFont_wght.ttf")
+        ? (std::string(home) + "/.local/share/fonts/ui_font.ttf")
         : "";
 #endif
 
     if (!fontPath.empty() && FileExists(fontPath.c_str())) {
-        gFont = LoadFontEx(fontPath.c_str(), 48, nullptr, 0);
+        gFont = LoadFontEx(fontPath.c_str(), 64, nullptr, 0);
 #if defined(__EMSCRIPTEN__)
         SetTextureFilter(gFont.texture, TEXTURE_FILTER_BILINEAR);
 #else
