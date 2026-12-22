@@ -1,0 +1,45 @@
+#include "raylib.h"
+#include "raygui.h"
+#include "include/anim1.h"
+#include<iostream>
+int screenHeight=800;
+int screenWidth=1000;
+void updater::Draw(int choice, float sides){
+	InitWindow(screenWidth,screenHeight,"Demo");
+	SetTargetFPS(60);
+	updater::posx=10;
+	updater::posy=10;
+	Vector2 size={sides,sides};
+	updater::velx=6;
+	updater::vely=6;
+	float dimension;
+	while(!WindowShouldClose()){
+		BeginDrawing();
+		 ClearBackground(BLACK);
+		switch(choice){
+		case 1:
+		    dimension=sides;
+		    DrawRectangleV(position,size,WHITE);
+		    break;
+		case 2:
+	        	dimension=sides;
+		    DrawCircle(posx,posy,sides,WHITE);
+		    break;
+		default:
+			break;
+	}
+	        updater::updt(dimension);
+      		EndDrawing();
+	}
+	CloseWindow();
+}
+void updater::updt(float dim){
+	posx+=velx;
+	posy+=vely;
+	if(posx+dim>=screenWidth || posx-dim<=0){
+		velx*=-1;
+	}
+	if(posy+dim>=screenHeight || posy-dim<=0){
+		vely*=-1;
+	}
+}
