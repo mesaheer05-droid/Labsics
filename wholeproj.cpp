@@ -780,7 +780,7 @@ static Vector2 GetVirtualMouse() {
 static Font gFont = {0};
 static bool gCustomFontLoaded = false;
 
-static float gFontScale = 1.20f; // 1.0f = default, 1.20f = 20% larger
+static float gFontScale = 1.25f; // 1.0f = default, 1.20f = 20% larger
 
 static void DrawTxt(const char* text, int x, int y, int fontSize, Color color) {
     DrawTextEx(gFont, text, {static_cast<float>(x), static_cast<float>(y)},
